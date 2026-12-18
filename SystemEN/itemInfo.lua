@@ -17,7 +17,7 @@ dofile("SystemEN/LuaFiles514/itemInfo.lua")
 -- Place all files in the "SystemEN" folder, the rest will be automatically added.
 ImportFiles = {
 	"itemInfo_C.lua", -- custom items
-	"itemInfo_iro.lua"
+	"iteminfo_iro.lua"
 }
 -- Just define the table postfix, 'tbl_' will be automatically added
 -- Note: The "tbl_override" is handled separately at the end.
@@ -103,3 +103,6 @@ end
 
 F_itemInfoMerge(tbl_override, true) -- official overrides
 ---------------------------------------------------
+
+-- Fix corrupted CP949 resource names from iteminfo_iro.lua
+dofile("SystemEN/itemInfo_fixes.lua")

@@ -84266,3 +84266,9 @@ QuestInfoList = {
 		Summary = ""
 	}
 }
+
+-- Load custom quests (EspantaviejasRO)
+dofile("SystemEN/OngoingQuests_C.lua")
+for QuestID, Info in pairs(QuestInfoList_C) do
+	QuestInfoList[QuestID] = Info
+end

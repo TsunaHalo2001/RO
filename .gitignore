@@ -1,1 +1,20 @@
+# Game archives & binaries
 *.grf
+*.exe
+*.dll
+*.asi
+*.m3d
+
+# Large media
+BGM/
+*.mp3
+
+# User / runtime data
+savedata/
+ScreenShot/
+Replay/
+memo/
+Emblem/
+_tmpEmblem/
+Skin/
+.Trash-*/

@@ -53,10 +53,10 @@ tbl_custom = {
 
 	[2000002] = {
 		unidentifiedDisplayName = "Sobek Sweat",
-		unidentifiedResourceName = "Ã¯ØÂ½Ã¯ØÂ½Ã¯ØÂ½Ø¹ØÃ¯ØÂ½",
+		unidentifiedResourceName = "\190\203\196\218\191\195",
 		unidentifiedDescriptionName = { "" },
 		identifiedDisplayName = "Sobek Sweat",
-		identifiedResourceName = "Ã¯ØÂ½Ã¯ØÂ½Ã¯ØÂ½Ø¹ØÃ¯ØÂ½",
+		identifiedResourceName = "\190\203\196\218\191\195",
 		identifiedDescriptionName = {
 			"A rare substance made glue by magic.",
 			"_______________________",

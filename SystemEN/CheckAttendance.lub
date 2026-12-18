@@ -4,31 +4,46 @@
 -- This file shouldn't be claimed as part of your project, unless you fork it from https://github.com/llchrisll/ROenglishRE
 -- Last updated: 20241027
 
+local function getAttendanceRange()
+	if os and os.date and os.time then
+		local now = os.date("*t")
+		if now and now.year and now.month then
+			local nextYear = now.month == 12 and (now.year + 1) or now.year
+			local nextMonth = now.month == 12 and 1 or (now.month + 1)
+			local lastDay = os.date("*t", os.time({ year = nextYear, month = nextMonth, day = 0 })).day
+			return now.year * 10000 + now.month * 100 + 1,
+			       now.year * 10000 + now.month * 100 + lastDay
+		end
+	end
+	return 20261201, 20281231
+end
+
+local startDate, endDate = getAttendanceRange()
 Config = {
-	StartDate = 20241002,
-	EndDate = 20241105
+	StartDate = startDate,
+	EndDate = endDate
 }
 Reward = {
-	{ 1, 100933, 2 },
-	{ 2, 25464, 10 },
-	{ 3, 23582, 1 },
-	{ 4, 14533, 1 },
-	{ 5, 23307, 10 },
-	{ 6, 23012, 10 },
-	{ 7, 23043, 1 },
-	{ 8, 6413, 2 },
-	{ 9, 9587, 1 },
-	{ 10, 23047, 5 },
-	{ 11, 23048, 5 },
-	{ 12, 14533, 2 },
-	{ 13, 23041, 1 },
-	{ 14, 100934, 1 },
-	{ 15, 6316, 2 },
-	{ 16, 12264, 5 },
-	{ 17, 23899, 5 },
-	{ 18, 23898, 5 },
-	{ 19, 100333, 5 },
-	{ 20, 25464, 10 }
+	{ 1, 22979, 1 },
+	{ 2, 6316, 1 },
+	{ 3, 12265, 5 },
+	{ 4, 23047, 5 },
+	{ 5, 23038, 1 },
+	{ 6, 23043, 1 },
+	{ 7, 23340, 3 },
+	{ 8, 12516, 5 },
+	{ 9, 23307, 5 },
+	{ 10, 12610, 1 },
+	{ 11, 14533, 2 },
+	{ 12, 23012, 3 },
+	{ 13, 23048, 5 },
+	{ 14, 12264, 5 },
+	{ 15, 23046, 5 },
+	{ 16, 12515, 5 },
+	{ 17, 12522, 5 },
+	{ 18, 12523, 5 },
+	{ 19, 6234, 1 },
+	{ 20, 22845, 1 }
 }
 function main()
 	result, msg = InsertCheckAttendanceConfig(Config.EvendOnOff, Config.StartDate, Config.EndDate)
